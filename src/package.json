@@ -1,0 +1,23 @@
+{
+  "name": "ai-laoyou-baoliaoren",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "AI老友爆料人 — 每日自动采集、读全文、做译笔的 AI 行业雪窗内参",
+  "scripts": {
+    "start": "node server.mjs",
+    "collect": "node scripts/collect.mjs",
+    "collect:quiet": "node scripts/collect.mjs --quiet",
+    "test": "node scripts/test.mjs",
+    "check": "node --check server.mjs && node --check public/app.js && node --check public/subpage.js && node --check public/leads.js && node --check public/sources.js && node --check src/collect.mjs && node --check src/daily.mjs && node --check src/enrich.mjs && node --check src/pipeline.mjs",
+    "install-task": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/install-task.ps1"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@extractus/article-extractor": "^9.0.1",
+    "google-news-url-decoder": "^1.2.2",
+    "node-google-translator": "^1.0.1"
+  }
+}

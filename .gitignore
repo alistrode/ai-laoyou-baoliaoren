@@ -1,0 +1,32 @@
+# 运行时与依赖
+node_modules/
+src/node_modules/
+*.log
+*.tmp
+*.part
+
+# 运行期数据：由 npm run collect 生成，不入库
+src/data/*
+!src/data/README.md
+src/public/data/*
+!src/public/data/README.md
+/data/
+/logs/
+src/logs/
+
+# 本机私密配置与证书
+.env
+src/.env
+*.pem
+*.key
+*.crt
+src/.backup-*/
+.chrome-*/
+src/.chrome-*/
+
+# 桌面快捷方式：只放行经用户确认的三枚原文件
+*.lnk
+!src/shortcuts/*.lnk
+
+.DS_Store
+Thumbs.db

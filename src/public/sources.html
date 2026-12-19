@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>信源台 · AI老友爆料人</title>
+    <meta name="description" content="AI老友爆料人信源台：27 个公开来源的采集状态、读全文与译笔流程、最近运行记录和下一班值班时间。" />
+    <meta name="theme-color" content="#f0f5f7" />
+    <link rel="icon" href="/icons/snow-desk/laoyou-sources.svg" type="image/svg+xml" />
+    <link rel="alternate icon" href="/icons/snow-desk/laoyou-sources-256.png" type="image/png" sizes="256x256" />
+    <link rel="apple-touch-icon" href="/icons/snow-desk/laoyou-sources-256.png" />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/broadsheet.css" />
+    <script src="/subpage.js" defer></script>
+    <script src="/sources.js" defer></script>
+  </head>
+  <body class="subpage sources-page">
+    <div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
+    <a class="skip-link" href="#desk">跳到信源台</a>
+
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="/" aria-label="AI老友爆料人 头版">
+          <img class="brand-logo" src="/brand/logo.svg" width="36" height="36" alt="" />
+          <span class="brand-words">
+            <span class="brand-cn">AI老友</span>
+            <span class="brand-sub">信源台 · SOURCE DESK</span>
+          </span>
+        </a>
+        <nav class="chapter-nav" aria-label="站点导航">
+          <a href="/">头版</a>
+          <a href="/leads.html">线索台</a>
+          <a href="/sources.html" class="is-active">信源台</a>
+          <a href="/#reading">读数</a>
+          <a href="/#schedule">值班</a>
+        </nav>
+        <div class="top-actions">
+          <span class="live-badge" id="liveBadge"><i></i><span id="liveText">读取中</span></span>
+          <a class="button button-ghost" href="/">回头版</a>
+          <button class="button button-square" id="themeBtn" type="button" aria-label="切换昼读与夜读">夜</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <header class="subpage-hero">
+        <div class="container">
+          <p class="eyebrow">AI OLD FRIEND · SOURCE DESK</p>
+          <h1>信源台</h1>
+          <p class="subpage-tagline">每天谁在值班，哪一路信号没来。</p>
+          <p class="subpage-lede">
+            这里不摆观点，只摆采编底稿：27 路公开来源、原文还原与正文抽取、译笔完成度、最近几轮采集和下一班时刻。
+          </p>
+          <div class="subpage-actions">
+            <a class="button button-primary" href="/">回头版</a>
+            <a class="button button-ghost" href="/leads.html">去线索台</a>
+            <a class="text-link" href="/#schedule">看完整值班表</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="subpage-section" id="desk">
+        <div class="container">
+          <div class="leads-kpis" id="sourceKpis" aria-label="信源台读数"></div>
+
+          <div class="process-steps" aria-label="采编流程">
+            <div class="process-step"><span>01 · COLLECT</span><b>采集</b><small>公开 RSS、新闻索引、GitHub Releases 与 Hacker News。</small></div>
+            <div class="process-step"><span>02 · RESOLVE</span><b>还原地址</b><small>Google News 链接还原到原始发布者页面。</small></div>
+            <div class="process-step"><span>03 · EXTRACT</span><b>正文抽取</b><small>社区抽取器读取原文；拿不到正文的线索不上版。</small></div>
+            <div class="process-step"><span>04 · TRANSLATE</span><b>译笔</b><small>外电标题与摘要机器初译，产品名从原文。</small></div>
+            <div class="process-step"><span>05 · PRESS</span><b>成刊</b><small>聚簇、选头条、排三栏，生成日报与过刊。</small></div>
+          </div>
+
+          <div class="desk-grid">
+            <section class="desk-panel">
+              <p class="eyebrow">FEEDS · 本轮信源</p>
+              <h3>谁在值班，谁没来</h3>
+              <div class="desk-list" id="deskSources">
+                <p class="loading-line">正在读取信源簿……</p>
+              </div>
+            </section>
+
+            <div style="display:grid; gap:18px">
+              <section class="desk-panel" id="deskHealth">
+                <p class="eyebrow">THE DESK · 值班台</p>
+                <h3>下一班，什么时候</h3>
+                <div class="kv-list" id="deskHealthList">
+                  <p class="loading-line">正在读取值班状态……</p>
+                </div>
+              </section>
+
+              <section class="desk-panel">
+                <p class="eyebrow">RECENT RUNS · 最近采集</p>
+                <h3>最近几轮，跑得如何</h3>
+                <div class="desk-list" id="deskRuns">
+                  <p class="loading-line">正在读取运行记录……</p>
+                </div>
+              </section>
+            </div>
+          </div>
+
+          <section class="desk-panel" style="margin-top: 20px">
+            <p class="eyebrow">TODAY · 今日值班表</p>
+            <h3>从晨采到归档</h3>
+            <div class="desk-list" id="deskSchedule">
+              <p class="loading-line">正在读取今日日程……</p>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <footer class="subpage-footer">
+      <div class="container">
+        <span>AI老友爆料人 · 信源台</span>
+        <span>信源公开、链接保留、失败标出；拿不到正文的线索不硬凑。</span>
+      </div>
+    </footer>
+
+    <div class="toast-stack" id="toastStack" aria-live="polite" aria-atomic="true"></div>
+    <noscript><div class="noscript">信源台需要 JavaScript 才能读取状态。</div></noscript>
+  </body>
+</html>

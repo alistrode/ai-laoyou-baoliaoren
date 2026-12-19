@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI老友爆料人 · 每日 AI 行业内参</title>
+    <meta
+      name="description"
+      content="AI老友爆料人：雪窗报房里的 AI 行业内参。每天自动采集、还原原文、读取全文、翻译外电，再排成一份可下载的日报。"
+    />
+    <meta name="theme-color" content="#f0f5f7" />
+    <meta property="og:title" content="AI老友爆料人 · 每日 AI 行业内参" />
+    <meta property="og:description" content="圈里的事，老友替你打听。读全文，再落笔。" />
+    <link rel="icon" href="/icons/snow-desk/laoyou-front.svg" type="image/svg+xml" />
+    <link rel="alternate icon" href="/icons/snow-desk/laoyou-front-256.png" type="image/png" sizes="256x256" />
+    <link rel="apple-touch-icon" href="/icons/snow-desk/laoyou-front-256.png" />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/broadsheet.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body class="front-page">
+    <div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
+    <a class="skip-link" href="#lead">跳到今日头版</a>
+
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="/" aria-label="AI老友爆料人 头版">
+          <img class="brand-logo" src="/brand/logo.svg" width="36" height="36" alt="" />
+          <span class="brand-words">
+            <span class="brand-cn">AI老友</span>
+            <span class="brand-sub">爆料人 · LEAK DESK</span>
+          </span>
+        </a>
+
+        <nav class="chapter-nav" aria-label="版面导航">
+          <a href="#lead">头版</a>
+          <a href="#notes">按语·译笔</a>
+          <a href="#leak">风声</a>
+          <a href="#gossip">茶水间</a>
+          <a href="#tech">技术</a>
+          <a href="#reading">读数</a>
+          <a href="#schedule">值班</a>
+          <a href="#sources">采编</a>
+          <a href="/leads.html">线索台</a>
+          <a href="/sources.html">信源台</a>
+          <button class="nav-link-btn" id="archiveBtn" type="button">过刊</button>
+        </nav>
+
+        <div class="top-actions">
+          <span class="live-badge" id="liveBadge"><i></i><span id="liveText">读取中</span></span>
+          <button class="button button-ghost" id="refreshBtn" type="button" title="立即采集、读全文并成刊">
+            <span class="btn-label">取新线索</span>
+            <span class="btn-spinner" aria-hidden="true"></span>
+          </button>
+          <button class="button button-square" id="themeBtn" type="button" aria-label="切换昼读与夜读">夜</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <div class="archive-banner" id="archiveBanner" hidden>
+        <span id="archiveBannerText">你正在翻看过刊。</span>
+        <a href="/">回到最新一期</a>
+      </div>
+
+      <header class="masthead" id="top">
+        <div class="container">
+          <div class="masthead-topline">
+            <span id="issueVolume">VOL. 01</span>
+            <span id="issueEdition">第 1 期</span>
+            <span id="issueDateLabel">—</span>
+            <span>雪窗报房 · 每日一刊</span>
+          </div>
+
+          <h1 class="masthead-title" aria-label="AI老友爆料人">
+            <em>AI</em>老友<span class="masthead-title-sub">爆料人</span>
+          </h1>
+          <p class="masthead-tagline">圈里的事，老友替你打听。</p>
+
+          <div class="masthead-rule" aria-hidden="true"></div>
+          <div class="masthead-bar">
+            <p class="masthead-kicker">AI OLD FRIEND · LEAK DESK · 每日 AI 行业内参</p>
+            <p class="masthead-epigraph" id="mastheadEpigraph">“没有不透风的墙，只有还没对上的口径。”<cite>—— 老友编辑部</cite></p>
+          </div>
+
+          <div class="masthead-actions">
+            <a class="button button-primary" href="#lead">读今日头版</a>
+            <a class="button button-ghost" href="/leads.html">进线索台</a>
+            <a class="text-link" id="heroDownload" href="/api/report" download>下载日报</a>
+          </div>
+
+          <div class="masthead-foot">
+            <span>本期成刊 <b id="generatedAt">—</b></span>
+            <span>线索池 <b id="sourceCount">—</b></span>
+            <span>每日 <b>08:00 / 12:30 / 18:30</b> 自动采集</span>
+          </div>
+        </div>
+      </header>
+
+      <section class="frontpage" id="lead">
+        <div class="container">
+          <div class="frontpage-label">
+            <span class="page-no">A01</span>
+            <span>头版 · THE FRONT PAGE</span>
+            <span class="page-star" aria-hidden="true">✦</span>
+          </div>
+
+          <div class="frontpage-grid">
+            <div id="leadContent" class="lead-content">
+              <div class="skeleton-card">
+                <div class="skeleton-line w-30"></div>
+                <div class="skeleton-line w-80 tall"></div>
+                <div class="skeleton-line w-100"></div>
+                <div class="skeleton-line w-70"></div>
+              </div>
+            </div>
+
+            <aside class="frontpage-aside">
+              <div class="edition-card">
+                <p class="eyebrow">本期提要 · IN THIS ISSUE</p>
+                <h2>今天，先听这五条</h2>
+                <p class="edition-intro" id="heroIntro">老友已经出门打听，正在整理今天的头版……</p>
+                <div class="takeaways" id="heroTakeaways">
+                  <p class="loading-line">茶已经沏上，线索正在过筛。</p>
+                </div>
+                <div class="edition-foot">
+                  <span>老友摘编</span>
+                  <span id="letterDate">—</span>
+                </div>
+              </div>
+              <div class="frontpage-links">
+                <a href="/leads.html"><b>进入线索台</b><span>读完全文的全部线索、检索与详情</span></a>
+                <a href="/sources.html"><b>查看信源台</b><span>27 个来源、采集日志与下一次值班</span></a>
+              </div>
+            </aside>
+          </div>
+
+          <div class="hero-stats" id="heroStats" aria-label="本期关键数字"></div>
+        </div>
+      </section>
+
+      <section class="chapter notes-chapter" id="notes">
+        <div class="container">
+          <header class="chapter-head">
+            <div class="chapter-num">A02</div>
+            <div class="chapter-heading">
+              <p class="eyebrow">NOTES &amp; TRANSLATION · 按语与译笔</p>
+              <h2>先读按语，再读外电</h2>
+              <p class="chapter-intro">
+                老友按：读报之前，先把今天的版面为什么这样排说清楚。译笔：外电标题与摘要由机器初译、老友轻度润色，产品名从原文，原题一并保留。
+              </p>
+            </div>
+          </header>
+
+          <div class="notes-layout">
+            <article class="editorial-note" id="editorialNote">
+              <p class="loading-line">正在写按语……</p>
+            </article>
+            <aside class="translation-panel">
+              <p class="eyebrow">FOREIGN DISPATCH · 外电译笔</p>
+              <h3>把远方的消息，写成中文的句子</h3>
+              <div class="translation-list" id="translationList">
+                <p class="loading-line">正在整理译笔……</p>
+              </div>
+              <p class="panel-foot">机器初译，产品名、模型名与缩写从原文；原文全文仍可在详情中阅读。</p>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="chapter" id="leak" data-category="leak">
+        <div class="container">
+          <header class="chapter-head">
+            <div class="chapter-num">A03</div>
+            <div class="chapter-heading">
+              <p class="eyebrow">THE WHISPER · 行业爆料</p>
+              <h2>风声先到</h2>
+              <p class="chapter-intro">
+                风起于青萍之末。还没官宣的、刚刚冒头的、值得先记在采访本上的，都在这里；每一条都已读到原文正文。
+              </p>
+            </div>
+            <div class="chapter-count" id="leakCount">—</div>
+          </header>
+          <div class="story-grid" id="leakItems"></div>
+        </div>
+      </section>
+
+      <section class="chapter chapter-alt" id="gossip" data-category="gossip">
+        <div class="container">
+          <header class="chapter-head">
+            <div class="chapter-num">A04</div>
+            <div class="chapter-heading">
+              <p class="eyebrow">THE TEA ROOM · 行业八卦</p>
+              <h2>茶水间风向</h2>
+              <p class="chapter-intro">
+                人往哪走、钱往哪流，下一季的排期往往就藏在这些变动里。看热闹，也看谁在进、谁在出、谁在补位。
+              </p>
+            </div>
+            <div class="chapter-count" id="gossipCount">—</div>
+          </header>
+          <div class="story-grid tea-grid" id="gossipItems"></div>
+        </div>
+      </section>
+
+      <section class="chapter" id="tech" data-category="tech">
+        <div class="container">
+          <header class="chapter-head">
+            <div class="chapter-num">A05</div>
+            <div class="chapter-heading">
+              <p class="eyebrow">THE CHANGELOG · 技术细节变化</p>
+              <h2>技术组注意</h2>
+              <p class="chapter-intro">
+                纸面参数是一回事，落到机房的显存、吞吐与账单，是另一回事。模型、价格、接口与开源生态的变化，逐条读原文。
+              </p>
+            </div>
+            <div class="chapter-count" id="techCount">—</div>
+          </header>
+          <div class="tech-list" id="techItems"></div>
+        </div>
+      </section>
+
+      <section class="chapter reading-chapter" id="reading">
+        <div class="container">
+          <header class="chapter-head">
+            <div class="chapter-num">A06</div>
+            <div class="chapter-heading">
+              <p class="eyebrow">THE READING DESK · 老友读数</p>
+              <h2>这一期的底稿</h2>
+              <p class="chapter-intro">
+                不画趋势，只把这一期读到的底稿摊开：栏目构成、信源结构、来源类型与高频标签。图注写明口径与样本量。
+              </p>
+            </div>
+            <div class="chapter-count">本期读数</div>
+          </header>
+          <div class="reading-kpis" id="readingKpis"></div>
+          <div class="reading-grid" id="readingCharts"></div>
+          <p class="reading-foot" id="readingFoot">—</p>
+        </div>
+      </section>
+
+      <section class="schedule-section" id="schedule">
+        <div class="container">
+          <header class="schedule-head">
+            <div>
+              <p class="eyebrow">A07 · THE DESK · 动态日程</p>
+              <h2>老友的值班表</h2>
+              <p>采集自动跑，日程自己走。下面这些时间都以北京时间（Asia/Shanghai）为准。</p>
+            </div>
+            <div class="desk-clock">
+              <span class="desk-clock-label">EDITOR'S CLOCK</span>
+              <strong id="deskClock">--:--:--</strong>
+              <span class="desk-clock-date" id="deskDate">—</span>
+            </div>
+          </header>
+
+          <div class="schedule-grid">
+            <div class="schedule-panel">
+              <div class="schedule-panel-head">
+                <div>
+                  <p class="eyebrow">今日自动日程</p>
+                  <h3>从晨采到归档，一天五班岗</h3>
+                </div>
+                <div class="next-run">
+                  <span>下次采集</span>
+                  <b id="nextRunLabel">—</b>
+                  <small id="nextRunCountdown">—</small>
+                </div>
+              </div>
+              <ol class="day-timeline" id="dayTimeline">
+                <li class="loading-line">值班表正在展开……</li>
+              </ol>
+            </div>
+
+            <div class="schedule-panel schedule-panel-dark">
+              <div class="schedule-panel-head">
+                <div>
+                  <p class="eyebrow light">圈内日程</p>
+                  <h3>接下来值得盯的窗口</h3>
+                </div>
+                <span class="schedule-note">传闻日期只作观察窗</span>
+              </div>
+              <div class="calendar-list" id="calendarList">
+                <p class="loading-line">正在翻圈内日历……</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="schedule-foot">
+            <span id="lastCollectedText">上一轮采集：—</span>
+            <span>自动采集状态：<b id="schedulerState">检查中</b></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="chapter sources-chapter" id="sources">
+        <div class="container">
+          <header class="chapter-head">
+            <div class="chapter-num">A08</div>
+            <div class="chapter-heading">
+              <p class="eyebrow">THE LEDGER · 采编簿与更正</p>
+              <h2>料从哪来，话怎么讲</h2>
+              <p class="chapter-intro">
+                信源公开、链接保留、失败标出。上版条目均先取得原文正文；拿不到正文的线索，不硬塞进版面。
+              </p>
+            </div>
+          </header>
+
+          <div class="sources-layout">
+            <div>
+              <div class="source-summary" id="sourceSummary"></div>
+              <div class="source-grid" id="sourceLedger"></div>
+            </div>
+            <aside class="method-card">
+              <p class="eyebrow">METHODOLOGY</p>
+              <h3>老友的几条规矩</h3>
+              <ol id="methodology">
+                <li class="loading-line">正在整理方法说明……</li>
+              </ol>
+              <div class="method-note">
+                <strong>读全文，再落笔。</strong>
+                <p>“官方发布”来自第一方博客、发布页或项目 Releases；“多源对读”是至少两家独立来源出现同一事件；“单一信源”只说明出处数量，不是质量评级。外电译笔保留原题与原文。</p>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="report-strip" aria-label="本期日报与过刊">
+        <div class="container report-strip-inner">
+          <div class="report-strip-copy">
+            <p class="eyebrow">THE MORNING LETTER · 本期日报</p>
+            <h2>这一期，已经付印</h2>
+            <p id="reportSummary">日报会随每次采集自动重新生成。下载 Markdown 版本可留档、转发，或放进自己的知识库。</p>
+          </div>
+          <div class="report-strip-actions">
+            <a class="button button-primary" id="downloadReportBtn" href="/api/report" download>下载本期日报</a>
+            <button class="button button-ghost" id="openArchiveBtn" type="button">翻翻过刊</button>
+            <a class="text-link" id="rawReportLink" href="/api/report" target="_blank" rel="noopener">在线看纯文本</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <img class="brand-logo" src="/brand/logo.svg" width="34" height="34" alt="" />
+          <div>
+            <strong>AI老友爆料人</strong>
+            <span>圈里的事，老友替你打听。</span>
+          </div>
+        </div>
+        <p class="footer-disclaimer">
+          本站内容由公开来源自动采集、原文抽取与机器初译后编排成刊；外电标题经轻度润色，产品名从原文。请以信源原文为准，不构成投资建议。
+        </p>
+        <div class="footer-meta">
+          <span id="footerGenerated">—</span>
+          <span>雪窗报房 · 本地运行 · 每日自动采集</span>
+        </div>
+      </div>
+    </footer>
+
+    <div class="drawer-overlay" id="drawerOverlay" hidden></div>
+    <aside class="archive-drawer" id="archiveDrawer" aria-label="过刊" aria-hidden="true">
+      <div class="drawer-head">
+        <div>
+          <p class="eyebrow">THE ARCHIVE</p>
+          <h2>翻翻过刊</h2>
+        </div>
+        <button class="icon-btn" id="archiveCloseBtn" type="button" aria-label="关闭过刊列表">×</button>
+      </div>
+      <p class="drawer-note">每一天都是一封新信。点一期，回到那天的头版。</p>
+      <div class="archive-list" id="archiveList">
+        <p class="loading-line">正在翻档案柜……</p>
+      </div>
+    </aside>
+
+    <dialog class="story-dialog" id="storyDialog" aria-labelledby="dialogTitle">
+      <button class="dialog-close" id="dialogCloseBtn" type="button" aria-label="关闭详情">×</button>
+      <div id="dialogContent"></div>
+    </dialog>
+
+    <div class="toast-stack" id="toastStack" aria-live="polite" aria-atomic="true"></div>
+
+    <noscript>
+      <div class="noscript">这份内参需要 JavaScript 才能加载今天的头版、全文与值班表。请启用 JavaScript 后刷新。</div>
+    </noscript>
+  </body>
+</html>

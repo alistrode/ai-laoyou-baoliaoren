@@ -1,0 +1,15 @@
+* text=auto
+*.cmd text eol=crlf
+*.bat text eol=crlf
+*.ps1 text eol=crlf
+*.vbs text eol=crlf
+*.sh text eol=lf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.ico binary
+*.webp binary
+*.avif binary
+*.lnk binary
+release/*.zip filter=lfs diff=lfs merge=lfs -text
+release/*.tar.gz filter=lfs diff=lfs merge=lfs -text

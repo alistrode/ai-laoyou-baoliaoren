@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>线索台 · AI老友爆料人</title>
+    <meta name="description" content="AI老友爆料人线索台：本期读完全文的全部线索，可按栏目、关键词与信源检索，进入详情读全文。" />
+    <meta name="theme-color" content="#f0f5f7" />
+    <link rel="icon" href="/icons/snow-desk/laoyou-leads.svg" type="image/svg+xml" />
+    <link rel="alternate icon" href="/icons/snow-desk/laoyou-leads-256.png" type="image/png" sizes="256x256" />
+    <link rel="apple-touch-icon" href="/icons/snow-desk/laoyou-leads-256.png" />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/broadsheet.css" />
+    <script src="/subpage.js" defer></script>
+    <script src="/leads.js" defer></script>
+  </head>
+  <body class="subpage leads-page">
+    <div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
+    <a class="skip-link" href="#desk">跳到线索台</a>
+
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="/" aria-label="AI老友爆料人 头版">
+          <img class="brand-logo" src="/brand/logo.svg" width="36" height="36" alt="" />
+          <span class="brand-words">
+            <span class="brand-cn">AI老友</span>
+            <span class="brand-sub">线索台 · LEADS DESK</span>
+          </span>
+        </a>
+        <nav class="chapter-nav" aria-label="站点导航">
+          <a href="/">头版</a>
+          <a href="/leads.html" class="is-active">线索台</a>
+          <a href="/sources.html">信源台</a>
+          <a href="/#reading">读数</a>
+          <a href="/#schedule">值班</a>
+        </nav>
+        <div class="top-actions">
+          <span class="live-badge" id="liveBadge"><i></i><span id="liveText">读取中</span></span>
+          <a class="button button-ghost" href="/">回头版</a>
+          <button class="button button-square" id="themeBtn" type="button" aria-label="切换昼读与夜读">夜</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <header class="subpage-hero">
+        <div class="container">
+          <p class="eyebrow">AI OLD FRIEND · LEADS DESK</p>
+          <h1>线索台</h1>
+          <p class="subpage-tagline">把一整期读完全文的线索，摊在一张桌上。</p>
+          <p class="subpage-lede">
+            这里不是首页的版面，而是本期完成原文还原、正文抽取与译笔的全部条目。可按栏目、关键词与信源检索；点开任意一条，读标题、按语与全文。
+          </p>
+          <div class="subpage-actions">
+            <a class="button button-primary" href="/">回头版</a>
+            <a class="button button-ghost" href="/sources.html">去信源台</a>
+            <a class="text-link" href="/api/report" download>下载本期日报</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="subpage-section" id="desk">
+        <div class="container">
+          <div class="leads-kpis" id="leadStats" aria-label="线索台读数"></div>
+
+          <div class="leads-toolbar">
+            <label class="leads-search">
+              <span class="leads-search-icon" aria-hidden="true"></span>
+              <input id="leadSearch" type="search" placeholder="搜标题、摘要、名字、信源，例如：OpenAI / 融资 / 芯片 / 模型" autocomplete="off" />
+            </label>
+            <div class="leads-chips" id="leadFilters" role="group" aria-label="按栏目筛选">
+              <button type="button" data-filter="all" class="is-active">全部</button>
+              <button type="button" data-filter="leak">爆料</button>
+              <button type="button" data-filter="gossip">八卦</button>
+              <button type="button" data-filter="tech">技术变化</button>
+            </div>
+            <label class="leads-sort">
+              <span>排序</span>
+              <select id="leadSort">
+                <option value="editorial">老友排序</option>
+                <option value="latest">最新发布</option>
+                <option value="score">线索强度</option>
+              </select>
+            </label>
+            <span class="leads-count" id="leadCount">—</span>
+          </div>
+
+          <div class="leads-grid" id="leadList">
+            <div class="loading-line">正在把线索铺上桌……</div>
+          </div>
+          <div class="leads-empty" id="leadEmpty" hidden>
+            <strong>桌上暂时没有这一条</strong>
+            换个关键词，或把栏目切回“全部”。
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="subpage-footer">
+      <div class="container">
+        <span>AI老友爆料人 · 线索台</span>
+        <span>读全文，再落笔。上版线索均保留原文与信源。</span>
+      </div>
+    </footer>
+
+    <dialog class="story-dialog" id="storyDialog" aria-labelledby="dialogTitle">
+      <button class="dialog-close" id="dialogCloseBtn" type="button" aria-label="关闭详情">×</button>
+      <div id="dialogContent"></div>
+    </dialog>
+
+    <div class="toast-stack" id="toastStack" aria-live="polite" aria-atomic="true"></div>
+    <noscript><div class="noscript">线索台需要 JavaScript 才能加载与筛选。</div></noscript>
+  </body>
+</html>
